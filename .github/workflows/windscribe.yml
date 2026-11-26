@@ -42,7 +42,7 @@ jobs:
             exit 0
           fi
           # 和 Proton 共用一个推送地址，末尾加 /wind 区分
-          CODE=$(curl -s -o /tmp/resp.json -w '%{http_code}' -X POST "${URL%/}/wind" \
+          CODE=$(curl -s --cacert "$GITHUB_WORKSPACE/certs/tokyo-push.pem" -o /tmp/resp.json -w '%{http_code}' -X POST "${URL%/}/wind" \
             --data-binary @dist/wind-account.json)
           echo "HTTP $CODE"
           cat /tmp/resp.json; echo
